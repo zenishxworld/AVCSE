@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 222 72% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 222 47% 20%;
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 10% 50%;
+    --accent: 222 72% 95%;
+    --accent-foreground: 222 72% 35%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 14% 88%;
+    --input: 220 14% 88%;
+    --ring: 222 72% 50%;
+    --radius: 0.75rem;
+    --sidebar-background: 222 72% 12%;
+    --sidebar-foreground: 222 20% 85%;
+    --sidebar-primary: 43 96% 56%;
+    --sidebar-primary-foreground: 222 72% 12%;
+    --sidebar-accent: 222 50% 20%;
+    --sidebar-accent-foreground: 222 20% 90%;
+    --sidebar-border: 222 50% 18%;
+    --sidebar-ring: 222 72% 50%;
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 220 20% 95%;
+    --card: 222 47% 11%;
+    --card-foreground: 220 20% 95%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 220 20% 95%;
+    --primary: 222 72% 60%;
+    --primary-foreground: 222 47% 8%;
+    --secondary: 222 30% 18%;
+    --secondary-foreground: 220 20% 90%;
+    --muted: 222 30% 16%;
+    --muted-foreground: 220 10% 55%;
+    --accent: 222 50% 20%;
+    --accent-foreground: 222 72% 80%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 30% 20%;
+    --input: 222 30% 20%;
+    --ring: 222 72% 60%;
+    --sidebar-background: 222 60% 8%;
+    --sidebar-foreground: 222 20% 80%;
+    --sidebar-primary: 43 96% 56%;
+    --sidebar-primary-foreground: 222 60% 8%;
+    --sidebar-accent: 222 50% 15%;
+    --sidebar-accent-foreground: 222 20% 90%;
+    --sidebar-border: 222 40% 14%;
+    --sidebar-ring: 222 72% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+    @apply font-semibold;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 dark:bg-white/5 backdrop-blur-xl border border-white/20 dark:border-white/10;
+  }
+
+  .glass-card {
+    @apply bg-white/80 dark:bg-card/80 backdrop-blur-sm border border-border/50 shadow-sm;
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(222, 72%, 50%) 0%, hsl(250, 72%, 55%) 100%);
+  }
+
+  .gradient-gold {
+    background: linear-gradient(135deg, hsl(43, 96%, 56%) 0%, hsl(32, 88%, 44%) 100%);
+  }
+
+  .gradient-sidebar {
+    background: linear-gradient(180deg, hsl(222, 72%, 12%) 0%, hsl(230, 60%, 8%) 100%);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-visa-500 to-violet-500 bg-clip-text text-transparent;
+  }
+
+  .shimmer-effect {
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 2px;
+  }
+}
+
+/* Custom animations */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Table styles */
+.commission-table th {
+  @apply bg-muted/50 text-muted-foreground text-xs font-semibold uppercase tracking-wider;
+}
+
+.commission-table tr:hover td {
+  @apply bg-accent/30;
+}
+
+/* Highlight highest commission */
+.highest-commission {
+  @apply bg-gradient-to-r from-gold-500/10 to-transparent border-l-4 border-gold-500;
+}
+
+/* Drag and drop */
+.dropzone-active {
+  @apply border-primary bg-primary/5 scale-[1.01];
+  transition: all 0.2s ease;
+}
+
+/* Badge variants */
+.badge-success {
+  @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400;
+}
+
+.badge-warning {
+  @apply bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400;
+}
+
+.badge-error {
+  @apply bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400;
+}
+
+.badge-info {
+  @apply bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400;
+}
